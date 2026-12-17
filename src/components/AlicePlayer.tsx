@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
+import { useEffect, useRef } from "react";
 
 // "Who the F*** Is Alice" (Remastered) — Smokie & Roy "Chubby" Brown
 const SPOTIFY_TRACK_URI = "spotify:track:3QKEunPGgCUnuG4kQEjAX5";
@@ -31,8 +30,6 @@ declare global {
 export const AlicePlayer = () => {
   const embedRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     const el = embedRef.current;
@@ -43,20 +40,17 @@ export const AlicePlayer = () => {
     const setup = (IFrameAPI: SpotifyIFrameAPI) => {
       IFrameAPI.createController(
         el,
-        { uri: SPOTIFY_TRACK_URI, width: "100%", height: "80" },
+        { uri: SPOTIFY_TRACK_URI, width: "100%", height: "152" },
         (controller) => {
           if (cancelled) {
             controller.destroy();
             return;
           }
           controllerRef.current = controller;
-          controller.addListener("ready", () => {
-            setIsReady(true);
-            // Browsers may block unmuted autoplay without prior user
-            // interaction (notably Safari) — the visible control below
-            // lets a visitor start/stop playback manually either way.
-            controller.play();
-          });
+          // Browsers may block unmuted autoplay without prior user
+          // interaction (notably Safari) — the embed's own play button
+          // still lets a visitor start playback manually either way.
+          controller.addListener("ready", () => controller.play());
         }
       );
     };
@@ -78,36 +72,9 @@ export const AlicePlayer = () => {
     };
   }, []);
 
-  const toggleMute = () => {
-    const controller = controllerRef.current;
-    if (!controller) return;
-
-    if (isMuted) {
-      controller.play();
-    } else {
-      controller.pause();
-    }
-    setIsMuted((prev) => !prev);
-  };
-
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-palette-lightGrey/20 bg-palette-darkBackground py-2 pl-3 pr-2 shadow-lg">
-      <p className="hidden whitespace-nowrap text-xs text-palette-lightGrey sm:inline">
-        Who the F*** Is Alice{" "}
-        <span className="font-bold text-palette-white">
-          — Smokie &amp; Roy &quot;Chubby&quot; Brown
-        </span>
-      </p>
-      <div ref={embedRef} className="h-0 w-0 overflow-hidden" />
-      <button
-        type="button"
-        onClick={toggleMute}
-        disabled={!isReady}
-        aria-label={isMuted ? "Unmute Who the F*** Is Alice" : "Mute Who the F*** Is Alice"}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-palette-background text-palette-white transition-colors hover:bg-palette-yellow hover:text-palette-darkBackground disabled:opacity-50"
-      >
-        {isMuted ? <FaVolumeMute size={14} /> : <FaVolumeUp size={14} />}
-      </button>
+    <div className="fixed bottom-4 right-4 z-50 w-[280px]">
+      <div ref={embedRef} />
     </div>
   );
 };
