@@ -1,4 +1,5 @@
 export * from "./AboutSection";
+export * from "./AlicePlayer";
 export * from "./Constraints";
 export * from "./TextTyping";
 export * from "./nav";
