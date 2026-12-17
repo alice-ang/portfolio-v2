@@ -51,7 +51,7 @@ export const Header = () => {
                 <div className="flex space-x-2 items-center">
                   <p className="text-palette-lightGrey text-xs">
                     {Math.round(localWeather.current?.temp * 10) / 10}°C{" "}
-                    <span className="font-bold text-palette-white">Skövde</span>
+                    <span className="font-bold text-palette-white">Norrköping</span>
                     , Sweden
                   </p>
                   <Image
