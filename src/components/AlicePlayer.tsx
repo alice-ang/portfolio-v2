@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 
-// "Living Next Door to Alice" — Smokie, from the 1976 album "Midnight Café"
-const SPOTIFY_TRACK_URI = "spotify:track:57TaM8GozkJBz90xvQ1xME";
+// "Who the F*** Is Alice" (Remastered) — Smokie & Roy "Chubby" Brown
+const SPOTIFY_TRACK_URI = "spotify:track:3QKEunPGgCUnuG4kQEjAX5";
 const SPOTIFY_IFRAME_API_SRC = "https://open.spotify.com/embed/iframe-api/v1";
 const SPOTIFY_IFRAME_API_SCRIPT_ID = "spotify-iframe-api";
 
@@ -93,15 +93,17 @@ export const AlicePlayer = () => {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-palette-lightGrey/20 bg-palette-darkBackground py-2 pl-3 pr-2 shadow-lg">
       <p className="hidden whitespace-nowrap text-xs text-palette-lightGrey sm:inline">
-        Living Next Door to Alice{" "}
-        <span className="font-bold text-palette-white">— Smokie</span>
+        Who the F*** Is Alice{" "}
+        <span className="font-bold text-palette-white">
+          — Smokie &amp; Roy &quot;Chubby&quot; Brown
+        </span>
       </p>
       <div ref={embedRef} className="h-0 w-0 overflow-hidden" />
       <button
         type="button"
         onClick={toggleMute}
         disabled={!isReady}
-        aria-label={isMuted ? "Unmute Living Next Door to Alice" : "Mute Living Next Door to Alice"}
+        aria-label={isMuted ? "Unmute Who the F*** Is Alice" : "Mute Who the F*** Is Alice"}
         className="flex h-8 w-8 items-center justify-center rounded-full bg-palette-background text-palette-white transition-colors hover:bg-palette-yellow hover:text-palette-darkBackground disabled:opacity-50"
       >
         {isMuted ? <FaVolumeMute size={14} /> : <FaVolumeUp size={14} />}
