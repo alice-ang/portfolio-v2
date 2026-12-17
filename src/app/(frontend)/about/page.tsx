@@ -1,13 +1,13 @@
 import { AboutSection, Constraints } from "@/components";
 import { JobsTable } from "@/components/JobsTable";
 import { Table } from "@/components/Table";
-import { fetchAbout } from "@/lib/api";
+import { fetchAboutLocal } from "@/lib/payload-local";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
 export default async function About() {
-  const about = await fetchAbout();
+  const about = await fetchAboutLocal();
 
 
   
