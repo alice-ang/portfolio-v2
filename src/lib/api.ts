@@ -1,7 +1,9 @@
 import { AboutData, AboutExperience, PreviewProject, Project, Stack } from "./types";
 import { useQuery } from "@tanstack/react-query";
 
-const BASE_URL = process.env.NEXT_PUBLIC_PAYLOAD_API_URL ?? "http://localhost:3000";
+// Payload's REST API lives in this same Next.js app, so every call here runs
+// client-side and can stay same-origin — no absolute URL, no CORS.
+const BASE_URL = "";
 
 
 export const fetchAbout = async (): Promise<AboutData> => {
